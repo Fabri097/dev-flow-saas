@@ -1,0 +1,14 @@
+@import './variables';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: $bg-black;
+  color: $text-main;
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow: hidden; // El dashboard no debe tener scroll global, solo las columnas
+}
