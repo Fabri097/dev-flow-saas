@@ -1,4 +1,5 @@
 'use client';
+
 import { Draggable } from '@hello-pangea/dnd';
 
 interface TaskProps {
@@ -12,16 +13,19 @@ export const TaskCard = ({ id, title, priority, index }: TaskProps) => {
   return (
     <Draggable draggableId={id} index={index}>
       {(provided) => (
-        <div 
+        <div
           className="task-card"
           ref={provided.innerRef}
           {...provided.draggableProps}
-          {...provided.dragHandleProps} // Esto hace que toda la tarjeta sea el "agarre"
+          {...provided.dragHandleProps}
         >
+          {/* PRIORIDAD */}
           <div className={`priority-tag ${priority}`}>
-            {priority}
+            {priority.toUpperCase()}
           </div>
+
           <p>{title}</p>
+
           <div className="task-footer">
             <div className="user-avatar">F</div>
           </div>

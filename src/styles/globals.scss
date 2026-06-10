@@ -1,5 +1,7 @@
-@import './variables';
+@use 'variables' as *;
+ @use "sass:color";
 
+ 
 * {
   margin: 0;
   padding: 0;
@@ -10,5 +12,24 @@ body {
   background-color: $bg-black;
   color: $text-main;
   font-family: 'Inter', system-ui, sans-serif;
-  overflow: hidden; // El dashboard no debe tener scroll global, solo las columnas
+  overflow: hidden;
+
+ 
+
+background: linear-gradient(
+  145deg,
+  color.adjust($bg-black, $lightness: 2%),
+  color.adjust($bg-black, $lightness: -2%)
+);
+
+}
+
+.app-layout {
+  display: flex;
+  height: 100vh;
+}
+
+.app-main {
+  flex: 1;
+  overflow: hidden;
 }

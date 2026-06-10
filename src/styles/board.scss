@@ -1,62 +1,90 @@
-@import '_variables';
+@use 'variables' as *;
 
 .board-wrapper {
   padding: 2rem;
   display: flex;
   gap: 1.5rem;
   align-items: flex-start;
-  height: calc(100vh - 60px); // Restamos el posible header
+  height: calc(100vh - 60px);
   overflow-x: auto;
 
   .column {
-    background: rgba($bg-card, 0.5);
+    @include neu-elevated;
     min-width: 300px;
     max-width: 300px;
-    border-radius: $radius;
-    padding: 1rem;
-    border: 1px solid $border;
+    padding: 1.2rem;
+    transition: $transition;
+
+    &:hover {
+      box-shadow:
+        10px 10px 20px rgba(0, 0, 0, 0.5),
+        -10px -10px 20px rgba(255, 255, 255, 0.04);
+    }
 
     .column-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 1.5rem;
-      padding: 0 0.5rem;
+      padding: 0 0.3rem;
 
       .title-wrapper {
         display: flex;
         align-items: center;
         gap: 8px;
-        h2 { font-size: 0.9rem; font-weight: 600; color: $text-main; }
-        .count { 
-          background: $border; 
-          font-size: 0.7rem; 
-          padding: 2px 8px; 
-          border-radius: 10px; 
+
+        h2 {
+          font-size: 0.9rem;
+          font-weight: 600;
+          color: $text-main;
+        }
+
+        .count {
+          @include neu-inset;
+          font-size: 0.7rem;
+          padding: 3px 10px;
+          border-radius: $radius-pill;
           color: $text-muted;
         }
       }
 
-      .actions { color: $text-muted; cursor: pointer; display: flex; gap: 8px; }
+      .actions {
+        color: $text-muted;
+        cursor: pointer;
+        display: flex;
+        gap: 8px;
+        transition: $transition;
+
+        &:hover {
+          color: $text-main;
+        }
+      }
     }
 
     .task-list {
       display: flex;
       flex-direction: column;
-      gap: 0.8rem;
+      gap: 1rem;
     }
   }
 }
 
+/* ================================
+   🟪 TARJETAS DE TAREA (Neumorphism)
+   ================================ */
 .task-card {
-  background: $bg-card;
+  @include neu-elevated;
   padding: 1rem;
-  border-radius: 8px;
-  border: 1px solid $border;
+  border-radius: $radius;
   cursor: grab;
   transition: $transition;
 
-  &:hover { border-color: rgba($primary, 0.5); transform: translateY(-2px); }
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      12px 12px 24px rgba(0, 0, 0, 0.55),
+      -12px -12px 24px rgba(255, 255, 255, 0.04);
+  }
 
   .priority-tag {
     font-size: 0.6rem;
@@ -64,45 +92,63 @@
     font-weight: 700;
     margin-bottom: 0.5rem;
     display: inline-block;
-    
+    padding: 3px 8px;
+    border-radius: $radius-pill;
+
+    @include neu-inset;
+
     &.high { color: #f87171; }
     &.medium { color: #fbbf24; }
     &.low { color: #34d399; }
   }
 
-  p { font-size: 0.85rem; color: $text-main; margin-bottom: 1rem; }
+  p {
+    font-size: 0.85rem;
+    color: $text-main;
+    margin-bottom: 1rem;
+  }
 
   .user-avatar {
-    width: 24px;
-    height: 24px;
+    width: 28px;
+    height: 28px;
     background: $primary;
     border-radius: 50%;
     display: grid;
     place-items: center;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: bold;
+    color: white;
+    box-shadow: $shadow-dark, $shadow-light;
   }
 }
 
+/* ================================
+   🟦 BOTÓN DE ACCIONES EN HEADER
+   ================================ */
 .column-header {
   .icon-btn {
-    background: transparent;
+    @include neu-button;
+    padding: 6px;
     border: none;
     color: $text-muted;
     cursor: pointer;
-    border-radius: 4px;
     display: flex;
     align-items: center;
-    &:hover { background: $border; color: $text-main; }
+
+    &:hover {
+      color: $text-main;
+    }
   }
 }
 
+/* ================================
+   ➕ BOTÓN "AÑADIR TAREA"
+   ================================ */
 .add-task-btn {
+  @include neu-inset;
   width: 100%;
-  padding: 10px;
-  background: transparent;
-  border: 1px dashed $border;
-  border-radius: 8px;
+  padding: 12px;
+  border-radius: $radius;
   color: $text-muted;
   display: flex;
   align-items: center;
@@ -113,23 +159,26 @@
   margin-top: 0.5rem;
 
   &:hover {
-    border-color: $primary;
     color: $primary;
-    background: rgba($primary, 0.05);
+    box-shadow:
+      inset 4px 4px 8px rgba(0, 0, 0, 0.4),
+      inset -4px -4px 8px rgba(255, 255, 255, 0.03);
   }
 }
 
+/* ================================
+   📝 FORMULARIO DE NUEVA TAREA
+   ================================ */
 .add-task-form {
-  background: $bg-card;
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid $primary;
+  @include neu-inset;
+  padding: 12px;
+  border-radius: $radius;
 
   textarea {
     width: 100%;
     background: transparent;
     border: none;
-    color: white;
+    color: $text-main;
     resize: none;
     font-family: inherit;
     font-size: 0.85rem;
@@ -140,15 +189,14 @@
   .form-actions {
     display: flex;
     gap: 8px;
-    
+
     .btn-save {
+      @include neu-button;
       background: $primary;
       color: white;
-      border: none;
-      padding: 4px 12px;
-      border-radius: 4px;
+      padding: 6px 14px;
       font-size: 0.8rem;
-      cursor: pointer;
+      border: none;
     }
 
     .btn-cancel {
@@ -156,7 +204,11 @@
       border: none;
       color: $text-muted;
       cursor: pointer;
-      &:hover { color: white; }
+      transition: $transition;
+
+      &:hover {
+        color: $text-main;
+      }
     }
   }
 }

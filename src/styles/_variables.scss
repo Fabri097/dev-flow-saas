@@ -1,11 +1,64 @@
-// Colores tipo SaaS Moderno (Deep Dark)
-$bg-black: #09090b;
-$bg-card: #18181b;
-$primary: #6366f1; // Indigo
-$text-main: #fafafa;
-$text-muted: #a1a1aa;
-$border: #27272a;
+// ================================
+// 🎨 PALETA PRINCIPAL (Neumorphism Dark)
+// ================================
 
-// Sombras y bordes
-$radius: 12px;
-$transition: all 0.2s ease;
+$bg-black: #0d0d0f; 
+$bg-card: #16161a; 
+$primary: #6366f1; 
+$primary-soft: rgba(99, 102, 241, 0.15);
+$text-main: #f5f5f5;
+$text-muted: #a1a1aa;
+$border: #1f1f22;
+
+// ================================
+// 🟦 SOMBRAS NEUMÓRFICAS
+// ================================
+
+$shadow-dark: 8px 8px 16px rgba(0, 0, 0, 0.45);
+$shadow-light: -8px -8px 16px rgba(255, 255, 255, 0.05);
+
+$shadow-button-dark: 4px 4px 8px rgba(0, 0, 0, 0.35);
+$shadow-button-light: -4px -4px 8px rgba(255, 255, 255, 0.04);
+
+// ================================
+// 🧩 RADIUS Y TRANSICIONES
+// ================================
+$radius: 14px;
+$radius-pill: 30px;
+
+$transition: all 0.25s ease;
+
+// ================================
+// 🧱 MIXINS NEUMÓRFICOS
+// ================================
+
+@mixin neu-elevated {
+  background: $bg-card;
+  border-radius: $radius;
+  box-shadow: $shadow-dark, $shadow-light;
+}
+
+@mixin neu-inset {
+  background: $bg-card;
+  border-radius: $radius;
+  box-shadow: inset $shadow-dark, inset $shadow-light;
+}
+
+@mixin neu-button {
+  background: $bg-card;
+  border-radius: $radius-pill;
+  box-shadow: $shadow-button-dark, $shadow-button-light;
+  transition: $transition;
+
+  &:hover {
+    box-shadow: 
+      2px 2px 6px rgba(0, 0, 0, 0.4),
+      -2px -2px 6px rgba(255, 255, 255, 0.03);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    box-shadow: inset $shadow-button-dark, inset $shadow-button-light;
+    transform: translateY(0);
+  }
+}

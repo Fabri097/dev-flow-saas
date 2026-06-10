@@ -1,69 +1,96 @@
-@import './variables';
+@use 'variables' as *;
 
 .sidebar {
   width: 260px;
   height: 100vh;
-  background-color: $bg-black;
-  border-right: 1px solid $border;
+  padding: 25px 20px;
+  background: $bg-black;
   display: flex;
   flex-direction: column;
-  padding: 1.5rem;
+  gap: 30px;
+  border-right: 1px solid rgba(255,255,255,0.05);
 
-  .logo {
+  @include neu-elevated;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .logo-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @include neu-elevated;
+  }
+
+  span {
+    font-size: 20px;
+    font-weight: 600;
+    color: $text-main;
+  }
+}
+
+.nav-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  .group-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.5;
+    padding-left: 10px;
+  }
+
+  .nav-item {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-bottom: 2.5rem;
-    font-weight: 700;
-    font-size: 1.2rem;
+    padding: 12px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    color: $text-main;
+    transition: 0.2s ease;
 
-    .logo-icon {
-      background: $primary;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      color: white;
-      font-size: 0.8rem;
-    }
-  }
+    @include neu-button;
 
-  .nav-groups {
-    flex: 1;
-
-    .group-label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      color: $text-muted;
-      letter-spacing: 0.05em;
-      margin: 1.5rem 0 0.5rem 0.5rem;
+    svg {
+      opacity: 0.8;
     }
 
-    .nav-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      color: $text-muted;
-      cursor: pointer;
-      transition: $transition;
+    &:hover {
+      @include neu-elevated;
+      transform: translateY(-2px);
+    }
 
-      &:hover {
-        background: rgba($primary, 0.05);
-        color: $text-main;
-      }
+    &.active {
+      @include neu-inset;
+      font-weight: 600;
 
-      &.active {
-        background: rgba($primary, 0.1);
-        color: $primary;
+      svg {
+        opacity: 1;
       }
     }
   }
+}
 
-  .sidebar-footer {
-    border-top: 1px solid $border;
-    padding-top: 1rem;
+.sidebar-footer {
+  margin-top: auto;
+
+  .nav-item {
+    @include neu-button;
+
+    &:hover {
+      @include neu-elevated;
+    }
   }
 }

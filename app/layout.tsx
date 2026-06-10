@@ -9,9 +9,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="es">
       <body>
         <Providers>
-          <div style={{ display: 'flex' }}>
+          <div className="app-layout">
             <Sidebar />
-            <main style={{ flex: 1 }}>{children}</main>
+            <main className="app-main">
+              {children}
+            </main>
           </div>
         </Providers>
       </body>
